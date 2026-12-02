@@ -391,7 +391,7 @@
 | 2026-11-29 | 周日 | W48 | - | - | rest | ⏸ rest | - | - | - |
 | 2026-11-30 | 周一 | W49 | monday-collect | 周一情报收集 | scheduled | ✅ completed | data/os-pool-2026-W49.md | 10:02 |  |
 | 2026-12-01 | 周二 | W49 | tuesday-paper-collect | 周二论文雷达 | scheduled | ✅ completed | data/paper-pool-2026-W49.md | 10:04 |  |
-| 2026-12-02 | 周三 | W49 | wednesday-filter | 周三深度筛选 | scheduled | ⏳ pending | - | - | - |
+| 2026-12-02 | 周三 | W49 | wednesday-filter | 周三深度筛选 | scheduled | ✅ completed | data/os-shortlist-2026-W49.md | 14:04 |  |
 | 2026-12-03 | 周四 | W49 | thursday-paper-filter | 周四论文精选 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-04 | 周五 | W49 | friday-report | 周五周报生成 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-04 | 周五 | W49 | friday-paper-merge | 周五论文-开源联动 | scheduled | ⏳ pending | - | - | - |
