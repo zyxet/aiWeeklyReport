@@ -1,243 +1,154 @@
-# AI 开源周报（2026 年第 W49 周）
+# AI 开源情报周报（2026 年第 W49 周）
 
-> 生成时间：2026-12-04（周五 17:00）
-> 覆盖周期：2026-11-28 ~ 2026-12-04
+> 生成时间：2026-12-04（周五 19:00）
+> 覆盖周期：2026-11-30 ~ 2026-12-04
 > 数据来源：周三开源短名单（5 项目）+ 周四论文短名单（8 篇）
-> 本周结构：**A类 3 · B类 0 · C类 5 · D类 5**
-> 本周主题：**执行层基础设施双雄** · **Weight-Space Programming 爆发** · **移动端 Agent 元年** · **AI 教育民主化**
+> 本周结构：**A类 3 · B类 0 · C类 5 · D类 5 · 跨界 1**
+> 本周主题：**Agent 自我进化元年** —— 学术侧：改自己的权重、改自己的技能、改自己的 harness；产业侧：长出自己的手（CLI）、标准化自己的器官（插件）、走进口袋（手机 Agent）
 
 ---
 
-## 本周概览
-
-| # | 项目 | 分类 | 一句话 | 本周最大变化 |
-|---|------|------|--------|-------------|
-| 1 | minimind (jingyaogong) | 教育/模型 | 2 小时单卡从 0 训练 64M 大模型的纯 PyTorch 全管线 | ~73K ⭐，日增 ~600，GitHub 中文教育类项目天花板 |
-| 2 | CLI-Anything (HKUDS) | 基础设施 | 让所有软件变成 Agent-Native 的 CLI 生成器 + CLI-Hub 市场 | ~68K ⭐，日增 ~330，HKUDS 又一个爆款 |
-| 3 | colibri (JustVugg) | 推理引擎 | 纯 C 零依赖 MoE 推理引擎：25GB 内存跑 744B 模型 | ~52K ⭐，三个月 +32K，HN 900+ 分经典案例 |
-| 4 | cursor/plugins (Cursor 官方) | 生态 | 90+ 官方插件的多插件市场仓 + 插件规范定义 | ~20.2K ⭐，Trending #5，IDE 插件生态的"分发战场" |
-| 5 | Poki (JosssphZhou) | 移动端 Agent | 开源 iPhone GUI Agent：真机读屏、点击、输入、滑动 | ~2.5K ⭐，2 周从零到社区移植出现，AGPL-3.0 |
-
-**本周趋势一句话**：Agent 的故事正在从"造大脑"转向"造手脚"——CLI-Anything 让一切软件可被 Agent 调用，cursor/plugins 定义了 Agent 的能力扩展标准，colibri 让 744B 模型在消费级硬件上跑起来，三者共同覆盖了 Agent 执行层的三个关键瓶颈（工具接口、能力封装、推理成本）；与此同时，Poki 把 Agent 的触角延伸到移动端真机，minimind 则把 LLM 训练从"读论文"变成"动手做"——**执行层基础设施 + 教育民主化 + 移动端拓荒，三条线在同一周交汇**。
-
----
-
-## 论文-开源映射表（A-D 分类）
-
-> 本周结构：**A类 3 · B类 0 · C类 5 · D类 5**
+## 一、论文-开源映射表（A-D 分类）
 
 ### A类：论文 + 官方代码（3 篇）— 可立即复现
 
 | 论文 | 分数 | 官方代码 | 联动开源项目 | 联动方式 |
 |------|------|---------|-------------|---------|
-| Bench the Weights 🏆 | 24 | ✅ 论文页有 SOURCE CODE 链接 | **colibri** | 权重空间调试 ↔ 权重流式推理——同一枚硬币的两面：一个改权重，一个搬权重，都在突破"权重是黑盒"的默认假设 |
-| PocketRL 🏆 | 23 | ✅ "We open-source our PocketRL code base" | **minimind** | $4.71 训 7B 模型 ↔ ¥3 训 64M 模型——"低成本训练"在不同 scale 上的呼应，共同指向"训练民主化" |
-| WEBench | 20 | ✅ 数据链接公开 | **Bench the Weights** | 两篇同属 weight-space programming 但侧重不同——一个调 bug 一个做任务，互补勾勒新范式边界 |
+| Bench the Weights 🏆 | 24 | ✅ 论文页附 SOURCE CODE | **colibri** | weight-space debugging ↔ 纯 C 权重操作引擎——agent 要"直接改权重"的前提是推理引擎把权重暴露为一等公民，colibri 的 route→union→place 五步路径正是这类引擎的先行者；debugging 权重与流式调度权重是同一能力的诊断/执行两面 |
+| PocketRL 🏆 | 23 | ✅ 官方开源代码库 | **minimind** | $4.71 训 7B ↔ 2 小时训 64M——RLVR 民主化的学术解与教学解会师。minimind 已内含 agent RL/GRPO 全手写管线，接入 PocketRL 的 ActGRA 梯度投影后，"单卡跑完整 post-training"从教学演示升级为可发论文的实验配置 |
+| WEBench | 20 | ✅ 任务+权重+尝试记录全公开 | **Bench the Weights**（互证） | 同周两篇 weight-space 基准互为补充：BTW 聚焦"注入 bug 后的调试恢复"，WEBench 聚焦"真实软件场景的权重编程"——99 个任务+完整尝试记录公开，失败轨迹本身就是训练数据 |
+
+**A 类信号**：三篇放码论文全部指向"低成本"与"新范式"——weight-space 作为新兴方向，作者放码极为积极（两篇基准同日放全套数据）；PocketRL 则延续 W46 以来 RLVR 成本战的学术侧回应。
 
 ### B类：论文 + 社区复现（0 篇）
 
-连续第六周空缺（W44–W49 均为 0）。"全放/不放"两极分化持续固化，中间态仍然缺席。
+连续第六周空缺（W44–W49 均为 0）。放码策略两极分化彻底固化：官方随论文放码（A类）或干脆不放（C类），中间态无人走。
 
 ### C类：论文先行（5 篇）— 代码未随论文发布
 
 | 论文 | 分数 | 对应方向 | 跟进建议 |
 |------|------|---------|---------|
-| MultiVerse 🏆 | 23 | 可信工具使用基准 | 35 服务 × 809 工具 + 跨 harness 统一评测，与 CLI-Anything/cursor plugins 的"工具面标准化"形成学术-工程呼应。关注沙箱环境代码释放 |
-| Reinforcement Building | 22 | Agent Harness 自动构建 | 核心范式：不更新权重，用执行反馈自动优化 harness 结构，SEC-bench 修复成功率提升 58%-750%。直接关联 cursor/plugins 的 harness 标准化 |
-| SkillACE | 21 | Agent 技能进化 | 以错误分类法组织 Skill 修订，避免互相干扰，跨模型迁移。与 cursor/plugins 的技能打包标准在方法论上同构 |
-| ProCAP | 21 | Agentic RL 过程一致性 | 推理-行动链自洽性奖励，不看结果看过程。RLVR 低成本化（PocketRL）+ 过程奖励（ProCAP）= agentic RL 民主化拼图 |
-| DSArena | 21 | 数据科学 Agent 基准 | 覆盖数据清洗到建模全链路，弥补现有基准偏代码/网页的空白。对 Dify/Sim 类平台有直接参考价值 |
+| MultiVerse 🏆 | 23 | 跨 harness 工具使用评测 | **与 OpenClaw 方向最相关的本周论文**。809 工具 × 35 服务的统一沙箱 + 跨 harness 公平比较协议，直接回应"同一 agent 换 harness 分数不可比"的老问题（W48 MASSys 发现 serving 基质影响排名，MultiVerse 把同一问题前移到 harness 层）。代码释放后应作为 harness 选型的事实基准 |
+| Reinforcement Building | 22 | harness 自动构建 | 不更新权重、用执行反馈自动优化 harness 结构，SEC-bench 超 ContraFix 21%、比 RLVR 省 7.4× episode——**"Reinforcement Building"是与 RLVR 对偶的新范式**：一个优化模型权重，一个优化 agent 的脚手架。与 CLI-Anything 的 7 阶段 CLI harness 生成流水线构成学术-工程镜像 |
+| SkillACE | 21 | 细粒度技能进化 | 错误分类法驱动：每类失败绑定一个 Skill，避免共享 Skill 修订互相干扰，四基准 +11.5 分且跨模型迁移——W48 caveman（119K ⭐ Skill 生态标杆）证明了 Skill 的工程价值，SkillACE 给出了 Skill 的学术进化论。关注是否与 cursor/plugins 的打包标准产生交集 |
+| ProCAP | 21 | agentic RL 过程一致性奖励 | 为推理-行动链加过程级一致性信号，缓解 reward 稀疏——与 PocketRL（A类）同属 post-training 改进谱系，若两者叠加（低成本 RLVR + 过程奖励），单卡 agentic 训练的性价比还有一倍空间 |
+| DSArena | 21 | 数据科学 agent 基准 | 覆盖数据清洗→建模全链路，补 agent 基准过度偏向代码生成/网页浏览的空白——**与 Poki（手机）同属"agent 走出编程助手舒适区"的两端**：一端进真实数据工作台，一端进真实手机 |
 
 ### D类：项目先行（5 个）— 暂无对应论文
 
 | 项目 | 类别 | Stars | 一句话 |
 |------|------|-------|--------|
-| minimind | 教育/训练 | ~73K | 从零训练 LLM 的全管线教学项目 |
-| CLI-Anything | 执行基础设施 | ~68K | 让所有软件 Agent-Native 的 CLI 生成器 |
-| colibri | 推理引擎 | ~52K | 纯 C MoE 推理，分层流式加载 |
-| cursor/plugins | IDE 生态 | ~20.2K | Cursor 官方插件市场 + 规范 |
-| Poki | 移动端 Agent | ~2.5K | 开源 iPhone GUI Agent |
+| minimind | 教学/训练管线 | ~73K | 2 小时单卡从 0 训练 64M 大模型，tokenizer 到 agent RL 全手写 |
+| CLI-Anything | 执行层基础设施 | ~68K | 让所有软件变成 Agent-Native 的 CLI 生成器 + CLI-Hub 社区市场 |
+| colibri | 推理引擎 | ~52K | 纯 C 零依赖 MoE 引擎：25GB 内存跑 744B 模型，VRAM/RAM/NVMe 分层流式 |
+| cursor/plugins | IDE 插件生态 | ~20.2K | Cursor 官方插件规范 + 90+ 插件市场，定义 skill/rule/MCP/hook 打包标准 |
+| Poki | 移动端 Agent | ~2-3K | 开源 iPhone Agent：真机读屏/点击/输入，Dynamic Island 人工审批 |
 
-**本周最强联动**：**Bench the Weights + WEBench（学术：权重空间编程）× colibri（工程：权重流式推理）**——学术界在教 Agent 直接读写神经网络权重（3/22 篇入选论文涉及），工程界在把 744B 权重当作可流式数据搬运（colibri 的分层缓存）。两个方向看似相反——一个深入权重内部，一个把权重当外部数据——但共享同一个信念：**权重不是黑盒，是可编程对象**。这个范式一旦成立，"模型编辑"将不再意味着微调，而是直接操作。
+### 跨界（1 个）
 
----
-
-## 🔥 重磅推荐
-
-### minimind — 73K 星的 LLM 教育民主化：从零训练一个 64M 大模型只要 2 小时 + ¥3
-
-**仓库**: [jingyaogong/minimind](https://github.com/jingyaogong/minimind) · **License**: Apache-2.0 · **语言**: Python
-**本周Stars**: ~73K ⭐（日增 ~600）| **创建**: 2024-07-27
-
-**" LLM 原理第一课"的终极答案。** 这不是一个模型，是一门课程——用纯 PyTorch 从零手写 tokenizer、预训练、SFT、LoRA、DPO、PPO/GRPO、Agentic RL、模型蒸馏的完整训练管线。全部核心算法不依赖任何高层抽象，每一行代码都能看懂。
-
-**当前版本 minimind-3**（2026-04-01 发布）：
-- **Dense 版**: 64M 参数（8 层，hidden size 768，RMSNorm，SwiGLU，RoPE + YaRN），词表 6,400
-- **MoE 版**: 4 experts，总参数 198M，激活 64M
-- **训练成本**: 单张 RTX 3090 约 2 小时，云 GPU 成本约 ¥3
-- **推理兼容**: Ollama 直接 `ollama run jingyaogong/minimind-3`，vLLM 可 serve，提供 OpenAI 兼容 API server
-
-**管线覆盖**：
-
-```
-tokenizer 训练 → 预训练 (pretrain_t2t_mini.jsonl 1.2GB)
-→ SFT 全量微调 (sft_t2t_mini.jsonl 1.7GB / 完整版 14GB)
-→ DPO 偏好优化 (dpo.jsonl 54MB)
-→ PPO/GRPO 强化学习 (rlaif.jsonl 24MB)
-→ LoRA / Agentic RL / 模型蒸馏
-```
-
-**扩展生态**：MiniMind-V（视觉版）、MiniMind-O（全模态 Omni 版）、MiniMind-dLM（扩散语言模型）、MiniMind-Linear（线性注意力版）——一个 64M 底座上长出了整个技术树。
-
-**学术认可**：项目已被多篇论文引用——ICML 2025（预训练泛化能力）、TMC 2025（联邦学习）、IACR ePrint 2026（密码学专家）；清华大学出版社《从零开始写大模型》教材以 MiniMind 为参考实现。已有医疗（ECG-Expert-QA）、法律（LegalEval-Q）领域的衍生基准。
-
-**为什么重要**：73K 星使 minimind 成为 GitHub 中文教育类项目的天花板。它的价值不在于模型本身（64M 确实很小），而在于**"把 LLM 训练从读论文变成跑代码"**——你在 2 小时内亲眼看到 loss 下降、模型从胡言乱语到能对齐指令。这种体验是任何论文和教程给不了的。本周论文 PocketRL（$4.71 训 7B）从学术侧证明"训练成本可以被压低一个数量级"，minimind 从工程侧证明"训练门槛可以被压到一张消费级显卡"——两者共享同一个信念：**理解大模型的最好方式是亲手训一个**。
-
-**风险**：64M 模型的实际能力有限，不要期望它替代任何生产级模型；完整训练数据（14GB SFT）下载需要耐心和存储空间；PyTorch 版本依赖未完全锁定（requirements.txt 中 torch 版本被注释掉），环境配置可能踩坑。
+**CLI-Anything**（HKUDS）——项目 3 月创建（先于论文），arXiv 论文（2606.03854）6 月发表，属"项目先行、论文跟进"的 D→A 过渡形态。7 阶段流水线生成带测试的 CLI harness、40+ 预置（GIMP/Blender/LibreOffice），是本篇 D 类五项目中唯一有学术背书的——HKUDS（港大数据智能实验室）的持续产出能力值得关注。
 
 ---
 
-## 工具框架类
+## 二、本周最强联动
 
-### CLI-Anything — HKUDS 的 68K 星爆款：让所有软件 Agent-Native
+**Harness 工程三线会师：学术定义评测协议（MultiVerse）× 学术自动构建（Reinforcement Building）× 工程批量生成（CLI-Anything + cursor/plugins）**
 
-**仓库**: [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) · **License**: Apache-2.0 · **语言**: Python
-**本周Stars**: ~68K ⭐（日增 ~330）| **创建**: 2026-03 | **官网**: [clianything.cc](https://clianything.cc)
+W48 的 MASSys 证明"agent 跑分不可跨 serving 环境迁移"，本周 MultiVerse 把同一问题前移到 harness 层——809 个工具在统一沙箱里接受跨 harness 公平比较。而 Reinforcement Building 给出学术解法：不碰权重，用执行反馈自动改 harness 结构，修复成功率提升 58%–750%。工程侧，CLI-Anything 把"给软件长 harness"做成了 68K 星的产品（7 阶段流水线 + 40+ 预置），cursor/plugins 则把 harness 的器官（skill/rule/hook）标准化打包。
 
-**核心命题**：世界上 99% 的软件没有 API，只有 GUI。AI Agent 想帮你操作 GIMP、Blender、LibreOffice——但 agent 不会点鼠标。CLI-Anything 的答案：**给任何软件自动生成一个 CLI**。
+**同一个问题——"agent 的表现取决于它的脚手架，而脚手架至今靠手搓"——在本周同时被学术（评测+构建）和产业（生成+打包）两端开火。** 上一次见到这种双线密度还是 W46 的 Agent 安全。预判：两周内会出现"用 CLI-Anything 生成 harness → 用 MultiVerse 协议评测 → 用 Reinforcement Building 迭代"的完整工作流缝合贴，谁先做出来谁拿本周期的社区话语权。
 
-**7 阶段流水线**：
-
-1. 静态分析：解析软件二进制/源码结构
-2. 动态插桩：运行时观察用户操作路径
-3. LLM 意图映射：把 GUI 操作翻译成结构化命令
-4. CLI 骨架生成
-5. 测试与验证
-6. 文档自动生成
-7. 发布到 CLI-Hub
-
-**使用方式**（Claude Code 插件）：
-```
-/plugin marketplace add HKUDS/CLI-Anything
-/plugin install cli-anything
-/cli-anything ./gimp    # 指向任何软件，自动生成完整 CLI
-```
-
-也支持独立安装：`pip install cli-anything-hub`，然后 `cli-hub list / search / install / launch`。
-
-**CLI-Hub**：预置 40+ 常用软件的 CLI harness（GIMP、Blender、LibreOffice、Shotcut 等），社区可提交自己的 CLI。最近（2026-04）SKILL.md 文件统一到 `skills/` 目录，支持 `npx skills add HKUDS/CLI-Anything --skill <skill-name> -g -y` 一键安装。
-
-**演示场景**：CAD 构建、3D 场景、图表生成、游戏玩法、字幕处理——覆盖创意生产力全家桶。
-
-**为什么重要**：68K 星、4 个月从 0 到 66K+ 的增速、HKUDS（港大数据科学实验室）的学术背书——这个项目切中了 Agent 生态最大的瓶颈：**Agent 不缺大脑，缺的是能调用的工具面**。MCP 解决了"怎么调工具"，CLI-Anything 解决了"怎么造工具接口"。两者叠加，意味着任何软件——哪怕是一个 1995 年的桌面应用——都可以在几分钟内变成 Agent 可调用的服务。本周论文 MultiVerse（23 分🏆）从学术侧证明 harness 差异会显著影响 agent 表现，Reinforcement Building（22 分）证明 harness 结构可以被自动优化——CLI-Anything 恰好在工程侧提供了 harness 生成的工业化方案。学术在问"什么样的 harness 最好"，工程在答"任何软件都可以有 harness"。
-
-**风险**：社区 CLI 质量参差不齐（生成 ≠ 好用）；部分 CLI 依赖 LLM 意图理解，复杂软件的操作路径可能不准；HKUDS 近期项目极多（LightRAG、nanobot、OpenHarness），维护带宽需观察。
-
-### cursor/plugins — Cursor 官方的插件生态野心：90+ 插件定义 IDE Agent 标准
-
-**仓库**: [cursor/plugins](https://github.com/cursor/plugins) · **License**: MIT · **语言**: TypeScript
-**本周Stars**: ~20.2K ⭐ | **Trending**: #5（12/1）
-
-**这不是一个插件，是一个操作系统。** cursor/plugins 是 Cursor IDE 的官方插件仓库，包含 90+ 官方维护的插件，定义了 skill/rule/MCP/hook 的打包标准和 marketplace.json 清单机制。
-
-**插件类型四层**：
-- **Skill**：过程性知识（怎么做某件事），遵循 Agent Skills 开放标准
-- **Rule**：项目级规则约束
-- **MCP Server**：外部工具连接
-- **Hook**：生命周期钩子（pre/post 命令执行）
-
-**生态信号**：
-- 2026-01 起 Cursor 支持 `/add-plugin` 命令安装第三方插件市场
-- 2026-03 Cursor 2.6 发布 Team Marketplaces，支持组织级插件市场管理
-- 兼容 Claude Code 插件格式（同一 marketplace 机制）
-- Agent Plugins 1.0 开放标准（2026-08）六客户端支持：ChatGPT、Codex、Cursor、GitHub Copilot、Kiro、VS Code
-
-**为什么重要**：20K 星对官方仓库而言不算惊人，但信号意义远大于数字——**Cursor 正在把自己从"AI 编辑器"重新定位为"Agent 平台"**。当 OpenAI 的 Codex 有 90+ 插件、Claude Code 有 MCP 生态、GitHub Copilot 有 30+ 验证扩展时，Cursor 的 90+ 官方插件是在说："我们不只做编辑器，我们做一个 Agent 能力的分发网络。"本周论文 SkillACE（21 分）证明 Skill 可以通过错误分类法自动进化，Reinforcement Building（22 分）证明 harness 可以自动构建——cursor/plugins 提供的正是这些学术构想的工程载体：**一个标准化的 Skill/Hook 打包和分发协议**。
-
-**风险**：Cursor 被 SpaceX 收购（8/14，$60B）后的战略方向可能调整；插件质量依赖官方维护节奏；与 Claude Code 插件格式的"兼容"更多是表面映射，深层语义可能有差异。
+次强联动：**Weight-space 双子星互证**（Bench the Weights × WEBench，见 3.1）。
 
 ---
 
-## 模型与算法类
+## 三、A类深度：论文 × 开源的直接影响
 
-### colibri — 52K 星的纯 C 推理引擎：25GB 内存跑 744B 模型，存储即内存
+### 3.1 Weight-Space 双子星：Bench the Weights × WEBench
 
-**仓库**: [JustVugg/colibri](https://github.com/JustVugg/colibri) · **License**: Apache-2.0 · **语言**: C（零依赖，无 BLAS，无 Python runtime）
-**本周Stars**: ~52K ⭐（trendshift 61 天 +15,740）| **发布**: 2026-07-10 | **HN**: 900+ 分
+本周论文池 22 篇中 4 篇涉权重空间操作（第 9 名 OpenWSP 因主题重复被淘汰），入选 8 篇中占 2 席——**"agent 从写代码进化到直接改权重"的新范式在 W49 正式成军**。
 
-**一个 C 文件一个模型家族。** 这是 colibri 最极端的设计决策——每个支持的模型对应一个独立的 C 文件，共享头文件，无外部依赖。Python 只做 setup、launcher、converter 和 API gateway，运行时纯 C。
+- **Bench the Weights**（24/25，本周最高分）：42 个注入 bug 的预训练网络，让 agent 在权重空间直接调试。横跨 19 个前沿模型，最强 agent（GPT-6.2 Astra）平均恢复 80% 性能。最有意思的发现是失败模式：agent 能定位 bug，但常误撤销正确修改——**权重空间里的"过度手术"与代码空间里的"过度修复"同构，说明这是 agent 的普遍缺陷而非特定媒介问题**。
+- **WEBench**（20/25）：99 个真实任务，测 agent 读写权重完成自修复的能力。与 BTW 的区别在于场景真实性——BTW 是受控实验，WEBench 是野外。任务、权重、**尝试记录（含失败轨迹）全部公开**，这在基准论文中少见：失败轨迹是训练下一批 weight-space agent 的天然语料。
 
-**核心创新：把存储当内存用。**
+**判断**：这个方向两周内必然出现第三个基准（OpenWSP 已在池边），随后是第一次"基准间互刷"争议。真正值得盯的是：哪家推理引擎率先把"权重可编辑 API"做成标准接口——**colibri 的纯 C 权重流式管理（route→union→place→overlap→learn）在架构上最接近这个未来，但它瞄准的是极端硬件而非 agent 接口**。先打通"agent 可编辑权重"的工程链路（哪怕只在 7B 级别），比再发一个基准更有杠杆。
 
-传统推理：把模型全部加载到 VRAM/RAM → 需要 H100 集群或 600GB+ 内存。
-colibri：VRAM 放热专家，RAM 放温专家，NVMe SSD 流式加载冷专家 → 25GB RAM 跑 744B GLM-5.2。
+### 3.2 PocketRL × minimind：RLVR 民主化的学术解与教学解
 
-**分层架构五步走**：
+- **PocketRL**（23/25）：单张 RTX 5090、8 小时、$4.71，RLVR 训练 7B 模型。核心技术是 ActGRA 梯度投影 + 16-bit 权重训练，内存占用降 84%。
+- **minimind**（~73K ⭐）：2 小时单卡从 0 训练 64M 模型，tokenizer/pretrain/SFT/LoRA/DPO/PPO/GRPO/agent RL/蒸馏全手写，其定位是"LLM 原理第一课"。
 
-```
-Route（路由决策）→ Union（专家并集）→ Place（放置策略）
-→ Overlap（计算/加载重叠）→ Learn（学习式热点 pin）
-```
-
-关键技术细节：
-- **JIT for weights**：像编译器 JIT 编译热路径一样，colibri 根据路由热度决定哪些专家驻留 VRAM/RAM/磁盘
-- **Per-layer LRU cache**：每层独立缓存，冷热分层
-- **Router-lookahead 预取**：GLM-5.2 路由 71.6% 可预测下一层，提前加载
-- **单次 pread**：一个专家的三矩阵一次读取，减少 I/O 往返
-- **多 SSD 加速**：两块 NVMe 独立控制器并行读，实测 +37.5% decode 速度
-- **使用学习**：`.coli_usage` 文件每轮对话更新，越用越快
-
-**已支持 9 个模型家族**：
-
-| 模型 | 参数量 | 特性 |
-|------|--------|------|
-| GLM-5.2 / 5.3 | 744B | 旗舰 MoE |
-| GLM-5.3-Flash | 321B | 含视觉 |
-| Kimi K3 | 2.8T | 最大支持 |
-| DeepSeek V4 Flash | 284B | — |
-| DeepSeek V4.1 Flash | 552B | 含视觉 |
-| Qwen3.8-Flash-Next | 125B + 51B n-gram | — |
-| Qwen3.6 | 35B-A3B | — |
-| Inkling | 975B | — |
-| OLMoE | 7B | 最小可用 |
-
-**诚实的性能声明**：冷缓存吞吐 0.05-0.1 tok/s——**不是交互式可用的**。热缓存或更好硬件可达数 tok/s。项目明确声明"对速度不设 SLA，对语义给硬保证"——宁可慢，不改精度。默认策略绝不静默改变模型输出。
-
-**为什么重要**：colibri 把"大模型推理"的硬件门槛从"数据中心"拉到了"高配台式机"。52K 星 + HN 900+ 分说明社区对这个方向的渴望远超预期。它的哲学——**"存储是内存层级的一部分"**——理论上可以将任何 MoE 模型的推理成本降低到接近硬件 I/O 极限。本周论文 Bench the Weights（24 分🏆）和 WEBench（20 分）从学术侧提出了 weight-space programming 的范式——直接操作神经网络权重完成任务——colibri 从工程侧证明了"权重可以流式搬运、分层缓存、按需加载"。两者共同指向一个未来：**权重的存储、传输和计算之间的边界正在消融**。
-
-**风险**：0.05-0.1 tok/s 的冷启动速度对绝大多数场景不可用；仅支持 MoE 架构（Dense 模型无法受益）；需要 NVMe SSD + 25GB RAM 的最低配置；纯 C 代码的维护性和社区贡献门槛较高。
+两者会师的意义：**minimind 的完整管线 + PocketRL 的内存削减 = 教学演示直接可发论文**。此前 minimind 的 GRPO 只能跑到 demo 级别（64M），现在教育向项目的毕业生可以用 $5 预算在 7B 上复现完整 post-training 实验。RLVR 成本从"实验室资源"降级为"一杯咖啡"，下一轮 agentic RL 创新的参与门槛被实质性拆除——这解释了为什么 ProCAP（C类）这类过程奖励改进会在此刻出现：**当实验成本崩到个位数美元，过程奖励这种"多训几倍换稳态提升"的方法才玩得起**。
 
 ---
 
-## Agent 新物种
+## 四、C类深度：论文先行，代码待放
 
-### Poki — 2.5K 星的开源 iPhone Agent：免越狱、免硬件、真机操控
+C 类 5 篇中 4 篇共享同一条暗线——**agent 自我改进的三种器官**：
 
-**仓库**: [JosssphZhou/poki](https://github.com/JosssphZhou/poki) · **License**: AGPL-3.0-only · **语言**: Swift/TypeScript/Rust
-**本周Stars**: ~2.5K ⭐（2 周从 0 到社区移植出现）| **创建**: 2026-11-05 | **官网**: [poki.bot](https://poki.bot)
+1. **改 harness（Reinforcement Building，22/25）**：执行反馈 → 自动改 agents/tools/edges/memory 结构。比 RLVR 省 7.4× episode 的理由很直白：harness 的搜索空间比权重小几个数量级，梯度信号来自执行结果而非 token 似然。SEC-bench 上超 ContraFix 21% 是安全场景的标杆结果。
+2. **改技能（SkillACE，21/25）**：错误分类法绑定细粒度 Skill，+11.5 分且跨模型迁移。W48 的 caveman（119K ⭐）证明社区愿意为 Skill 工程投票，SkillACE 补上了它的理论缺口：Skill 不是越多越好，要按错误类型隔离进化，否则修订互相干扰。
+3. **改推理（ProCAP，21/25）**：过程一致性奖励约束推理-行动链自洽。与 PocketRL 叠加（见 3.2）是天然的低成本组合拳。
 
-**让 AI Agent 像你一样用 iPhone。** Poki 是开源的 on-device iPhone GUI Agent——不是云端模拟器，是真机：读屏幕（accessibility tree + 截图 + OCR）、模拟点击/输入/滑动、跑真实 App。无需越狱，无需外接硬件。
+加上 A 类的"改权重"（BTW/WEBench），**W49 凑齐了 agent 自我进化的完整器官图：权重、技能、harness、推理过程**。这是本周最重要的结构性观察，比任何单篇论文都值钱。
 
-**架构**：
-
-- **iPhone 端**：Swift 原生应用，内嵌 WebDriverAgent (XCTest) 自动化会话，通过开发者模式 + 免费 Apple Account 签名安装
-- **Mac/PC 端**：Rust bridge + Node.js MCP Server，暴露标准 MCP 工具给 Claude Code / Codex / 任何 MCP 客户端
-- **模型**：自带 key——ChatGPT、Claude、OpenAI API、任何兼容端点
-- **审批闸门**：支付、删除、发送、安全字段输入由固定规则表拦截，通过 Dynamic Island Live Activity 弹审批
-
-**Demo 场景**：创建 Notes 条目（标题 + 购物清单三行）→ 打开 Notes 验证——最小闭环测试。
-
-**社区反响**：2 周内出现了 Windows 移植版（scy7796/poki-for-windows），从 macOS-only 扩展到 Windows PC 操控 iPhone。GitHub Trending 多次上榜。
-
-**为什么重要**：Poki 把"phone-use agent"从云端（Grok Bot、Claude Computer Use 跑模拟器）拉到了真机+本地。2.5K 星看着小，但考虑到项目仅 2 周大、需要 macOS + Xcode + 真机 + 7 天签名续期的门槛，这个增速非常健康。**移动端 Agent 的开源先锋卡位正在发生**——结合周一情报池中的 Mika（Android 端 5.7K ⭐），双端开源 Agent 在同一周出现，"Phone-use Agent 开源元年"的信号已经足够强。
-
-**局限与风险**：仅竖屏中文界面经过充分验证；免费 Apple ID 签名 7 天过期需手动续期；需要 macOS 15+ + Xcode + USB 线缆 + iPhone 开发者模式——门槛不低；AGPL-3.0 对商业闭源集成不友好；屏幕内容发送到模型服务商有隐私风险。
+剩下的 MultiVerse（23/25）和 DSArena（21/25）是评测向：MultiVerse 的 809 工具沙箱是本周与 OpenClaw 最相关的单个成果——我们自己的 harness 选型（指令系统、工具集、沙箱策略）迟早需要这类跨 harness 公平比较协议来背书；DSArena 则把 agent 评测从"写代码"拉回"做数据科学"，与 Poki 同属 agent 走出编程助手舒适区的信号。
 
 ---
 
-## 数据观察
+## 五、D类深度：项目先行
 
-### 论文代码开放率：3/8（37.5%），回落至 W46 水平
+### 5.1 minimind（~73K ⭐）—— "LLM 原理第一课"的星数天花板
+
+**仓库**: jingyaogong/minimind · **License**: Apache-2.0 · **语言**: Python
+
+全手写管线（tokenizer/pretrain/SFT/LoRA/DPO/PPO/GRPO/agent RL/蒸馏），minimind-3 含 64M Dense + 198M MoE 两个规格。教育价值的标杆：不靠架构创新，靠"每一步都可见可改"拿到 73K 星，日均增长 ~600。
+
+**本周位置**：与 PocketRL（A类）组成 RLVR 民主化双翼（见 3.2）。周报选题首推项目——"从零训练一个 LLM，再花 $5 做完整 RLVR"的叙事链路本周刚被 PocketRL 打通，minimind 是这个叙事最好的入口。
+
+**风险**：教学定位决定其代码以"可读性"优先于"生产健壮性"，直接搬上生产的团队需自行补工程化。
+
+### 5.2 CLI-Anything（~68K ⭐）—— 给所有软件长出 Agent 的手
+
+**仓库**: HKUDS/CLI-Anything · **License**: Apache-2.0 · **论文**: arXiv 2606.03854（6 月，项目先行）
+
+7 阶段流水线生成带测试的 CLI harness，40+ 预置覆盖 GIMP/Blender/LibreOffice，配套 CLI-Hub 社区市场。3 月创建至今 66K+ 星，日均 ~330，增速仍然陡峭。
+
+**为什么重要**：MultiVerse 论文说"工具是 agent 的手"，CLI-Anything 回答"手不够怎么办——现场长"。学术侧（Reinforcement Building 自动改 harness、MultiVerse 统一评测）与工程侧在此合流：**CLI 正在取代 API 成为 agent 工具集成的默认协议**，因为它的语义边界（子命令+参数+退出码）比自然语言 API 描述更适合 agent 消费。
+
+**风险**：社区 CLI 质量沉淀需要时间（68K 星 ≠ 68K 个可用 CLI）；HKUDS 系项目历史上有"论文强、维护周期短"的模式，CLI-Hub 的长期运营能力待验证。
+
+### 5.3 colibri（~52K ⭐）—— 纯 C 推理引擎的存储分层哲学
+
+**仓库**: JustVugg/colibri · **License**: Apache-2.0 · **语言**: C（零依赖）
+
+VRAM/RAM/NVMe 三层流式加载，25GB 内存跑 744B 模型（GLM-5.2/5.3、DeepSeek V4 Flash、Kimi K3、Qwen3.6/3.8）。route→union→place→overlap→learn 五步路径，学习式热点 pin + 路由前视预取（71.6% 可预测）。HN 900+ 分。
+
+**本周位置**：weight-space 方向（见 3.1）的远期受益人。agent 要直接读写权重，推理引擎必须把权重从"加载完就封板的黑箱"变成"可寻址、可分页、可编辑的对象"——colibri 的分层流式架构恰好具备这个物理基础。
+
+**风险**：冷缓存吞吐 0.05–0.1 tok/s，速度非其目标但决定其场景上限；纯 C 零依赖意味着功能迭代慢，生态位可能被 llama.cpp 系吸收。
+
+### 5.4 cursor/plugins（~20.2K ⭐）—— IDE 插件生态成为新的分发战场
+
+**仓库**: cursor/plugins（官方） · **License**: MIT · **语言**: TypeScript
+
+定义 skill/rule/MCP/hook 打包标准，90+ 官方插件，marketplace.json 清单机制。Cursor 论坛活跃度稳定，Firecrawl、hol.org 持续 coverage。
+
+**判断**：W48 的 caveman 证明社区愿意为 Skill 设计投票，cursor/plugins 证明平台方正在把 Skill 收编为**标准化分发单元**——SkillACE（C类）的错误分类进化论若在 cursor/plugins 的标准内落地，Skill 就完成了"学术理论 → 平台标准 → 社区分发"的闭环。这条链接下来两周值得逐日盯。
+
+### 5.5 Poki（~2-3K ⭐）—— 手机 Agent 开源第一人，窗口正在关闭
+
+**仓库**: JosssphZhou/Poki · **License**: AGPL-3.0 · **语言**: Swift/TS
+
+真机读屏/点击/输入/滑动，跑真实 App；自带模型 key（ChatGPT/Claude/API），支付/删除有权限闸门，Dynamic Island 审批。11/6 的 334 星 → 11/21 的 ~1,700，两周新项目持续爬升，社区 Windows 移植已出现。
+
+**信号价值大于工程价值**：移动端 GUI Agent 的开源先锋，与观察池中的 Mika（Android 端 5.7K）构成"Phone-use Agent 开源元年"双端叙事。AGPL-3.0 + 需真机 + 7 天签名续期的门槛决定了它短期内不会大众化——**先发优势窗口正以周为单位关闭**，大厂闭源方案（云端 computer-use 的移动端版）进场前是开源社区唯一的时间差。
+
+---
+
+## 六、数据观察
+
+### 论文代码开放率：3/8（37.5%），从 W47–W48 的 62.5% 回落
 
 | 周 | A类 | C类 | 开放率 |
 |---|-----|-----|--------|
@@ -246,40 +157,29 @@ Route（路由决策）→ Union（专家并集）→ Place（放置策略）
 | W48 | 5 | 3 | 62.5% |
 | W49 | 3 | 5 | 37.5% |
 
-开放率从 W47-W48 的 62.5% 回落至 37.5%。C 类 5 篇中 3 篇涉 Agent harness/技能进化方向——这类工作通常包含更多工程 know-how，代码释放更谨慎。关注 MultiVerse 的沙箱环境和 Reinforcement Building 的 harness 构建工具链的后续释放。
+回落不值得警惕：放码的 3 篇恰好是 weight-space（2 篇新范式基准）+ RLVR 成本战（PocketRL）——**新兴方向的作者放码最积极，成熟方向反而谨慎**。C 类 5 篇中 4 篇是 agent 自我进化器官（harness/技能/推理），这类"方法论+范式"论文的代码价值本就低于基准类。
 
-### Weight-Space Programming：从 0 到 3 篇只用了两周
+### "Agent 自我进化"首次成为单周最大论文簇
 
-周四 22 篇候选中 3 篇直接涉及权重空间操作（Bench the Weights / WEBench / OpenWSP，另有 1 篇淘汰但同方向），说明这个方向已经从"奇思妙想"变为"可被基准测试的正经子领域"。两篇入选论文（24 分 + 20 分）都获得了较高评分，且都有开源代码——**权重空间操作是少有的"论文分数高 + 代码立即放"的新方向**。结合 colibri 的权重流式加载（工程侧），"权重的编程化"正在同时从学术和工程两侧推进。
+8 篇入选论文中 5 篇触及 agent 自我修改：改权重（BTW、WEBench）、改 harness（Reinforcement Building）、改技能（SkillACE）、改推理（ProCAP）。叠加 D 类 5 个全是 agent 基础设施（CLI 生成/插件标准/推理引擎/教学管线/手机载体）——**学术与产业在同一周各自完成了"agent 如何变好"与"agent 如何变强"的拼图**。W48 是"安全元年"，W49 是"进化元年"，这个节奏说明 agent 生态正在以周为单位切换主攻方向。
 
-### Agent 执行层基础设施：Star 数说明一切
+### B类连续第六周为 0
 
-| 项目 | Stars | 方向 |
-|------|-------|------|
-| CLI-Anything | ~68K | 工具接口生成 |
-| cursor/plugins | ~20.2K | 能力扩展标准 |
-| colibri | ~52K | 推理成本压缩 |
-| Poki | ~2.5K | 移动端操控 |
-
-四个项目覆盖了 Agent 执行层的四个维度（接口、标准、成本、平台），总星数 ~143K。**Agent 基础设施的星数总和已经超过了绝大多数 Agent 本体项目**——社区正在用 star 投票确认：下一个价值创造点不在"更聪明的 Agent"，而在"更好用的 Agent 手脚"。
-
-### 移动端 Agent 双端开花
-
-周一情报池记录了两个信号：Poki（iPhone，2.5K ⭐）+ Mika（Android，5.7K ⭐）。两个开源移动端 Agent 在同一周内出现，且都选择"真机 + 本地"路线而非"云端 + 模拟器"——与 Grok Bot 的 cloud computer-use 形成路线分歧。**真机路线的优势是隐私和延迟，劣势是扩展性和维护成本**。这个赛道值得持续跟踪。
+两极分化从趋势固化为结构。对情报系统的含义：A 类（可复现）与 C 类（待跟进）的跟踪策略可以长期分轨，不需要为"社区复现"留缓冲带。
 
 ---
 
 ## 推荐阅读
 
-1. **[colibri 技术详解（oflight, 2026-09-14）](https://www.oflight.co.jp/en/columns/colibri-moe-local-inference-pure-c-2026)** — 纯 C 引擎的存储层级设计哲学，VRAM/RAM/NVMe 三层架构的完整拆解
-2. **[minimind 训练指南（explainx, 2026-11-17）](https://explainx.ai/blog/minimind-train-64m-llm-from-scratch-github-guide-2026)** — 从 clone 到 chat UI 的完整实操指南，含每步耗时和成本估算
-3. **[CLI-Anything 技术测评（developersdigest, 2026-05-24）](https://www.developersdigest.tech/blog/github-trending-cli-anything-2026-05-24)** — 7 阶段流水线和 CLI-Hub 生态的最完整第三方测评
-4. **[Bench the Weights（arXiv 2611.37936）](https://arxiv.org/abs/2611.37936)** — 权重空间调试基准：42 个注入 bug 的预训练网络，最强 agent 恢复 80% 性能
-5. **[PocketRL（arXiv 2611.37942）](https://arxiv.org/abs/2611.37942)** — $4.71 在 RTX 5090 上完成 RLVR 训练 7B 模型，梯度投影 + 16-bit 权重训练
-6. **[Poki 安装实操（explainx, 2026-11-21）](https://explainx.ai/blog/poki-open-source-iphone-gui-agent-claude-code-install-2026)** — 从 USB 配对到 MCP 注册的全流程，含权限审批机制详解
+1. **[Bench the Weights（arXiv 2611.37936）](https://arxiv.org/abs/2611.37936)** — 42 个注入 bug 网络 × 19 个前沿模型的 weight-space debugging 基准，"能定位 bug 但误撤销正确修改"的失败模式分析值得每个 agent 开发者读
+2. **[PocketRL（arXiv 2611.37942）](https://arxiv.org/abs/2611.37942)** — ActGRA 梯度投影技术细节，$4.71 训练的完整成本拆解
+3. **[MultiVerse（arXiv 2611.37957）](https://arxiv.org/abs/2611.37957)** — 809 工具统一沙箱的跨 harness 评测协议，agent 平台选型的事实基准候选
+4. **[CLI-Anything（HKUDS）](https://github.com/HKUDS/CLI-Anything)** — 7 阶段 CLI harness 生成流水线，GIMP/Blender 预置实测
+5. **[colibri](https://github.com/JustVugg/colibri)** — 纯 C MoE 引擎的存储分层设计，25GB 跑 744B 的技术拆解（HN 900+ 分讨论串）
+6. **[minimind](https://github.com/jingyaogong/minimind)** — 从 tokenizer 到 agent RL 的全手写训练管线，RLVR 第一课的最佳教材
 
 ---
 
-*由 friday-report 任务生成 | intelligence-system*
-*数据源：data/os-shortlist-2026-W49.md + data/paper-shortlist-2026-W49.md*
-*分类统计：A3 · B0 · C5 · D5*
+*由 friday-paper-merge 任务生成 | intelligence-system*
+*数据源：data/paper-shortlist-2026-W49.md + data/os-shortlist-2026-W49.md*
+*分类统计：A3 · B0 · C5 · D5 · 跨界 1*
