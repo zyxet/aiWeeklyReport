@@ -397,7 +397,7 @@
 | 2026-12-04 | 周五 | W49 | friday-paper-merge | 周五论文-开源联动 | scheduled | ✅ completed | data/weekly-report-2026-W49.md, output/paper-os-linkage-2026-W49.md | 19:03 | A3 B0 C5 D5 跨界1 |
 | 2026-12-05 | 周六 | W49 | - | - | rest | ⏸ rest | - | - | - |
 | 2026-12-06 | 周日 | W49 | - | - | rest | ⏸ rest | - | - | - |
-| 2026-12-07 | 周一 | W50 | monday-collect | 周一情报收集 | scheduled | ⏳ pending | - | - | - |
+| 2026-12-07 | 周一 | W50 | monday-collect | 周一情报收集 | scheduled | ✅ completed | data/os-pool-2026-W50.md | 10:05 |  |
 | 2026-12-08 | 周二 | W50 | tuesday-paper-collect | 周二论文雷达 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-09 | 周三 | W50 | wednesday-filter | 周三深度筛选 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-10 | 周四 | W50 | thursday-paper-filter | 周四论文精选 | scheduled | ⏳ pending | - | - | - |
