@@ -407,7 +407,7 @@
 | 2026-12-13 | 周日 | W50 | - | - | rest | ⏸ rest | - | - | - |
 | 2026-12-14 | 周一 | W51 | monday-collect | 周一情报收集 | scheduled | ✅ completed | data/os-pool-2026-W51.md | 10:09 |  |
 | 2026-12-15 | 周二 | W51 | tuesday-paper-collect | 周二论文雷达 | scheduled | ✅ completed | data/paper-pool-2026-W51.md | 10:14 |  |
-| 2026-12-16 | 周三 | W51 | wednesday-filter | 周三深度筛选 | scheduled | ⏳ pending | - | - | - |
+| 2026-12-16 | 周三 | W51 | wednesday-filter | 周三深度筛选 | scheduled | ✅ completed | data/os-shortlist-*.md | 14:06 |  |
 | 2026-12-17 | 周四 | W51 | thursday-paper-filter | 周四论文精选 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-18 | 周五 | W51 | friday-report | 周五周报生成 | scheduled | ⏳ pending | - | - | - |
 | 2026-12-18 | 周五 | W51 | friday-paper-merge | 周五论文-开源联动 | scheduled | ⏳ pending | - | - | - |
