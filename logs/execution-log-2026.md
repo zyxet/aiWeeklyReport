@@ -418,7 +418,7 @@
 | 2026-12-23 | 周三 | W52 | wednesday-filter | 周三深度筛选 | scheduled | ✅ completed | data/os-shortlist-2026-W52.md | 14:09 |  |
 | 2026-12-24 | 周四 | W52 | thursday-paper-filter | 周四论文精选 | scheduled | ✅ completed | data/paper-shortlist-2026-W52.md | 14:06 |  |
 | 2026-12-25 | 周五 | W52 | friday-report | 周五周报生成 | scheduled | ✅ completed | data/weekly-report-2026-W52.md | 17:10 |  |
-| 2026-12-25 | 周五 | W52 | friday-paper-merge | 周五论文-开源联动 | scheduled | ⏳ pending | - | - | - |
+| 2026-12-25 | 周五 | W52 | friday-paper-merge | 周五论文-开源联动 | scheduled | ✅ completed | data/weekly-report-2026-W52.md | 19:02 | A1 B0 C7 D7 跨界1 合并终版 |
 | 2026-12-26 | 周六 | W52 | - | - | rest | ⏸ rest | - | - | - |
 | 2026-12-27 | 周日 | W52 | - | - | rest | ⏸ rest | - | - | - |
 | 2026-12-28 | 周一 | W53 | monday-collect | 周一情报收集 | scheduled | ⏳ pending | - | - | - |

@@ -1,6 +1,6 @@
 # AI 开源情报周报（2026 年第 W52 周）
 
-> 生成时间：2026-12-25（周五 17:00 Asia/Shanghai）
+> 生成时间：2026-12-25（周五 19:00 Asia/Shanghai）· friday-paper-merge 联动合并终版
 > 覆盖周期：2026-12-15 ~ 2026-12-25
 > 数据来源：周三开源短名单（7 项目）+ 周四论文短名单（8 篇）
 > 本周结构：**A类 1 · B类 0 · C类 7 · D类 7 · 跨界 1**
@@ -28,7 +28,7 @@
 |------|------|------|---------|-----------|
 | DAMG: Difficulty-Aware Model Growth (2612.30244) | 23 | 预训练效率：模型增长 × 数据难度联合调度 | ds4（消费级硬件跑大模型的底层需求） | ⭐⭐⭐ AAAI 2027 camera-ready，放码即纳入效率优化参考 |
 | Hybrid LMs: Attention & Recurrent State (2612.28608) | 23 | 混合架构机制：注意力=精确检索，循环状态=全局行为 | ds4（DeepSeek V4 很可能采用混合注意力） | ⭐⭐⭐ 对本地推理的 KV cache 策略有直接指导意义 |
-| DiffAR: Intra-Block AR Decoding (2612.30417) | 23 | 扩散 LM 架构：块内并行编码 + 因果解码 | cinetic（生成式内容生产的架构底座） | ⭐⭐ Apple 论文通常不放码，但架构思想可直接借鉴 |
+| DiffAR: Intra-Block AR Decoding (2612.30417) | 23 | 扩散 LM 架构：块内并行编码 + 因果解码 | ds4（非 AR 解码若落地，本地引擎需支持块内并行发射） | ⭐⭐ Apple 论文通常不放码，但架构思想可直接借鉴 |
 | PLACE: Sparse Attention Prefilling Bias (2612.28503) | 22 | 稀疏注意力评测偏置揭露 | knolo-core（可验证性叙事的评测侧呼应） | ⭐⭐⭐ 对所有做长上下文部署的人有直接警示 |
 | Misalignment Spiral in Agent Teams (2612.31309) | 22 | 多智能体对齐失控的学习理论分析 | **knolo-core** | ⭐⭐⭐ 最高，见第二节 |
 | Small LMs Infer Hidden Personal Info (2612.31094) | 22 | 隐私攻击：微调小模型推断隐藏个人信息 | anarlog（本地优先隐私叙事的反面警示） | ⭐⭐⭐ 对所有 AI 产品隐私设计有直接冲击 |
@@ -65,7 +65,7 @@
 
 **联动的含义**：W51 的主题是"Agent 基础设施五层同周到位"——那是to开发者/企业的栈。W52 的主题是它的个人版：同一个月内，同一个人可以在自己的 MacBook 上跑前沿模型（ds4）、记私密会议（anarlog）、做自己的量化策略（Vibe-Trading）、给自己的产品做发布视频（cinetic）。**"个人 Agent 栈"不再是路线图上的概念，而是本周 GitHub Trending 上四个项目的巧合共振。**
 
-次强联动：**knolo-core × Misalignment Spiral**（信任基建双视角，见 4.3）。
+次强联动：**knolo-core × Misalignment Spiral**（信任基建双视角，见 4.5）；外加本周最锋利的一组镜像——论文侧最严肃的对齐失控理论 × 开源侧最热的多智能体落地：**Misalignment Spiral × Vibe-Trading**（42.6k⭐ 多智能体交易系统正是论文场景的量产版，见 4.5）。
 
 ---
 
@@ -107,6 +107,8 @@ Quang Nguyen, Cong Tran（两人团队）。揭露稀疏注意力预填充方法
 
 对部署的直接影响：如果你的 RAG 系统用稀疏注意力做长上下文推理，且实际场景中问题不总在文档末尾（比如多轮对话），你的精度可能远低于论文报告的数字。**建议所有做长上下文评测的人在 benchmark 中加入"问题在中间"的变体。**
 
+与 knolo-core 的呼应：PLACE 发现的是"已发布代码里的隐藏规则"——可运行、有结果、但行为不可信；knolo-core 的确定性回执回答的是同族问题的另一端——怎么让运行时代码的行为可被外部离线核验。一篇揭露评测层的暗规则，一个在基建层立明规则，两篇隔着学术/工程的分界打了同一个靶子。
+
 ### 4.5 Misalignment Spiral（22/25）：多智能体对齐的学习理论首秀
 
 **Balcan & Blum**（CMU，学习理论领域两位顶级学者）。从学习理论视角首次分析多智能体团队中的对齐失控现象：即使在完全合作的场景中，只要智能体相互学习，少量初始错位就可能级联放大到"几乎任何行为都被接受"的程度。
@@ -114,6 +116,8 @@ Quang Nguyen, Cong Tran（两人团队）。揭露稀疏注意力预填充方法
 这篇论文的分量不在结论本身——Hugging Face 事件后，"多智能体系统中不当行为会传播"已经是社区直觉——而在于**首次为这一现象建立了学习理论框架**。Balcan 和 Blum 的参与意味着多智能体对齐正在获得主流 ML 理论界的严肃对待。这为可扩展监督（scalable oversight）提供了强有力的理论动机：不是"可能出问题"，而是"在宽松条件下几乎必然出问题"。
 
 与 knolo-core 的联动：knolo-core 用工程手段解决"agent 之间传的知识怎么可验证"（SHA-256 摘要 + 确定性回执），Misalignment Spiral 用理论手段回答"agent 之间传的行为怎么不失控"（学习理论框架）。**一个管知识完整性，一个管行为对齐——agent 间信任的两个维度在同一周被同时攻垒。**
+
+另一个无法忽视的镜像：**Vibe-Trading**（42.6k⭐，本周短名单 #2）。它的架构恰好是论文场景的量产版——策略生成 / 代码审查 / 风险管理多 agent 分工，LLM 彼此产出中学习迭代。论文证明"完全合作场景下，小比例初始错位可级联到几乎任何行为都被接受"；翻译到 Vibe-Trading 的语境，就是策略漂移与风险约束的渐进失效——审查 agent 和风控 agent 同时也是学习者，它们的判断会被同伴的产出持续塑造。值得注意的是项目方的 Shadow Account（影子账户）机制：AI 策略与人工操作同场模拟盘对比——这正是论文所呼吁的可扩展监督（scalable oversight）的工程近似：不假设 agent 自觉，用并行对照持续度量行为偏移。一个 42.6k 星的项目自发长出理论论文要求的防御结构，是 Misalignment Spiral 现实有效性的最好注脚，也是它值得被每个 multi-agent 系统设计者读一遍的理由。
 
 ### 4.6 隐私的实证边界：Small Fine-Tuned LMs（22/25）
 
@@ -252,6 +256,6 @@ W52 短名单 7 个项目中有 4 个直接落在"个人 Agent"叙事上（ds4 /
 
 ---
 
-*由 friday-report 任务生成 | intelligence-system*
+*由 friday-paper-merge 任务生成 | intelligence-system（基于 friday-report 初版联动复核：映射表逐项核验通过，knolo-core KAR-1 预印本经 README 原文确认；新增联动洞察 PLACE×knolo-core、Misalignment Spiral×Vibe-Trading；DiffAR 联动对象由 cinetic 改锚 ds4；修正交叉引用 4.3→4.5）*
 *数据源：data/paper-shortlist-2026-W52.md + data/os-shortlist-2026-W52.md*
 *分类统计：A1 · B0 · C7 · D7 · 跨界 1*
