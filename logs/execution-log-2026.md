@@ -7,6 +7,7 @@
 
 | 日期 | 星期 | 周次 | 任务ID | 任务名称 | 计划 | 实际 | 产出文件 | 完成时间 | 备注 |
 |------|------|------|--------|----------|------|------|----------|----------|------|
+| 2027-01-01 | 周五 | W53 | friday-paper-merge | 周五论文-开源联动 | scheduled | ✅ completed | data/weekly-report-2026-W53.md | 19:06 | A3 B0 C5 D7 跨界0；6主题+联动矩阵+6趋势；双 output 产出 |
 | 2027-01-01 | 周五 | W53 | friday-report | 周五周报生成 | scheduled | ✅ completed | data/weekly-report-2026-W53.md | 17:09 |  |
 | 2026-01-01 | 周四 | W01 | thursday-paper-filter | 周四论文精选 | scheduled | ⏳ pending | - | - | - |
 | 2026-01-02 | 周五 | W01 | friday-report | 周五周报生成 | scheduled | ⏳ pending | - | - | - |
